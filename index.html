@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>맑은집</title>
+<meta name="claude:search" content="맑은집은 휴대폰에서 압축파일을 푸는 광고 없는 앱입니다. ZIP, 7Z, RAR, ALZ, EGG 파일을 골라 안에 든 파일을 보고 저장하거나 보통 ZIP으로 바꿉니다. 하늘색 바탕에 흰 집이 있는 한국어 화면이며, 압축 풀기 앱, 알집 파일 풀기라고도 부릅니다.">
+<meta name="theme-color" content="#1678be">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="맑은집">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="home">
+<svg viewBox="0 0 400 300" role="img" aria-label="지퍼가 달린 흰 집" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1678be"/><stop offset="1" stop-color="#6cc6ea"/></linearGradient>
+<clipPath id="body"><path d="M112 172h176v128H112z"/></clipPath>
+</defs>
+<path fill="url(#sky)" d="M0 0h400v300H0z"/>
+<circle cx="322" cy="62" r="25" fill="#ffd84d"/>
+<path fill="#fff" fill-opacity=".34" d="M-20 214c30-34 66-28 84-6 22-20 58-10 66 18 20-4 34 8 36 24H-20zM262 220c18-30 54-30 72-8 22-16 52-8 66 16v26H252c-4-16 0-28 10-34z"/>
+<path fill="#4fae7f" d="M0 266c70-26 140-30 214-20s130 0 186-12v66H0z"/>
+<path fill="#fff" d="M112 164h176v136H112z"/>
+<path fill="#dcebf5" clip-path="url(#body)" d="M240 160h60v140h-60z"/>
+<path fill="#fff" d="M200 74 74 180h252z"/>
+<path fill="#dcebf5" d="m200 74 126 106h-46z"/>
+<path fill="none" stroke="#125c90" stroke-width="7" d="M200 112v128"/>
+<g fill="#1678be"><path d="M182 122h18v9h-18zM200 137h18v9h-18zM182 152h18v9h-18zM200 167h18v9h-18zM182 182h18v9h-18zM200 197h18v9h-18z"/><rect x="183" y="212" width="34" height="50" rx="10"/></g>
+<rect x="193" y="236" width="14" height="17" rx="5" fill="#fff"/>
+</svg>
+<section>
+<h1>맑은집</h1>
+<p>받은 압축파일을 고르면 바로 풀립니다. 알집, 반디집, 곰집, 빵집에서 만든 파일도 됩니다.</p>
+<button class="go" id="pick" type="button">압축파일 고르기</button>
+<button id="make" type="button">파일 여러 개를 ZIP으로 묶기</button>
+<p class="small">나눠진 압축파일은 조각을 모두 함께 고르세요. 파일은 이 기기 안에서만 풀리고 인터넷으로 보내지 않습니다.</p>
+<a class="btn" id="get" href="download/">PC용, 안드로이드용 받기</a>
+<details id="install"><summary>홈 화면에 앱처럼 넣기</summary>
+<p><b>아이폰</b>은 사파리에서 공유 단추를 누르고 ‘홈 화면에 추가’를 고릅니다.</p>
+<p><b>안드로이드</b>는 크롬 메뉴에서 ‘홈 화면에 추가’나 ‘앱 설치’를 고릅니다. 설치하면 다른 앱의 공유 목록에 맑은집이 나옵니다.</p>
+<button id="installNow" type="button" hidden>지금 설치하기</button>
+</details>
+<details><summary>풀 수 있는 형식과 오픈소스</summary>
+<p>맑은집 버전 <span id="ver">0.4.0</span> <button id="news" type="button" hidden>새 버전 확인</button></p>
+<p>ZIP, 7Z, RAR, ALZ, EGG, TAR, GZ, BZ2, XZ, ZST, LZH, ARJ, CAB, ISO, WIM 등을 풉니다. 만들기는 ZIP만 됩니다.</p>
+<p>7-Zip 24.09를 옮긴 7z-wasm 1.2.0(GNU LGPL, unRAR 제한), EggDotNet(MIT), unalz의 형식 설명을 바탕으로 만들었습니다. unRAR 코드는 RAR 압축기를 만드는 데 쓸 수 없습니다. <a href="licenses.txt">사용 조건 전문</a></p>
+</details>
+</section>
+</main>
+<main id="browse" hidden>
+<header>
+<button id="back" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<div><h2 id="arcName"></h2><p id="arcInfo"></p></div>
+</header>
+<p id="warn" role="alert" hidden></p>
+<nav id="crumbs" aria-label="폴더 위치"></nav>
+<input id="find" type="search" placeholder="파일 이름 찾기" aria-label="파일 이름 찾기" autocomplete="off">
+<ul id="list"></ul>
+<button id="more" type="button" hidden>더 보기</button>
+<footer><button class="go" id="saveAll" type="button"></button><p id="saveNote"></p></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetName"><h2 id="sheetName"></h2><p id="sheetInfo"></p><div id="preview"></div><div id="acts"></div></dialog>
+<dialog id="pwBox" aria-labelledby="pwTitle"><form method="dialog" id="pwForm"><h2 id="pwTitle">암호가 걸린 파일입니다</h2><p id="pwMsg">보낸 분께 받은 암호를 넣어 주세요.</p>
+<input id="pw" type="password" aria-label="암호" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label><input id="pwShow" type="checkbox"> 암호 보기</label>
+<button class="go" type="submit">확인</button><button type="button" id="pwNo">취소</button></form></dialog>
+<dialog id="busy" aria-labelledby="busyText"><p id="busyText"></p><progress id="bar"></progress><button id="stop" type="button">그만두기</button></dialog>
+<p id="toast" role="status" hidden></p>
+<input id="files" type="file" multiple hidden>
+<input id="srcs" type="file" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>

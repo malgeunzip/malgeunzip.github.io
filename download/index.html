@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>맑은집 받기</title>
+<meta name="description" content="광고 없는 압축 프로그램 맑은집을 받습니다. 윈도우 PC, 안드로이드, 아이폰, 아이패드에서 쓸 수 있습니다.">
+<meta name="theme-color" content="#1678be">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../app.css">
+<style>
+.top{background:var(--sky);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 22px}
+.top>div,.get{max-width:640px;margin:0 auto}
+.top a{color:#fff;display:inline-block;min-height:32px}
+.top h1{margin:6px 0 8px}
+.get{padding:20px max(20px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:grid;gap:28px}
+.get section{display:grid;gap:10px}
+.get h2{font-size:22px;line-height:1.3}
+.get ol{margin:0;padding-inline-start:22px;font-size:15px}
+.get section.mine{order:-1}
+#have{background:var(--tint);border-radius:12px;padding:12px 16px;order:-2}
+code{font-size:12px;overflow-wrap:anywhere;word-break:break-all}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="../">맑은집 열기</a><h1>맑은집 받기</h1><p>광고 없는 압축 프로그램입니다. 버전 0.4.0 (2026-12-25)</p></div></header>
+<main class="get">
+  <p id="have" role="status" hidden></p>
+  <section id="win">
+    <h2>윈도우 PC</h2>
+    <a class="btn go" href="../files/malgeunzip-setup-0.4.0.exe" download="맑은집-설치-0.4.0.exe">윈도우용 받기 (23.4 MB)</a>
+    <p class="small">윈도우 10, 11에서 씁니다. 받은 파일을 두 번 누르면 설치됩니다.</p>
+    <details><summary>파란 경고 창이 나올 때</summary><p>아직 유료 인증서로 서명하지 않아 ‘Windows의 PC 보호’ 창이 나올 수 있습니다. 이 페이지에서 받은 파일이 맞으면 ‘추가 정보’를 누르고 ‘실행’을 누르세요.</p></details>
+  </section>
+  <section id="and">
+    <h2>안드로이드 휴대폰, 태블릿</h2>
+    <a class="btn go" href="../">설치 없이 바로 쓰기</a>
+    <a class="btn" href="../files/malgeunzip-setup-0.4.0.apk" download="맑은집-설치-0.4.0.apk">안드로이드 앱 받기 (0.7 MB)</a>
+    <p class="small">앱을 설치하면 압축을 휴대폰 폴더에 바로 풀 수 있습니다. 안드로이드 10부터 됩니다.</p>
+    <details><summary>앱을 설치하는 방법</summary><ol><li>카카오톡 안에서 이 페이지를 열었다면 메뉴에서 ‘다른 브라우저로 열기’를 고릅니다.</li><li>앱 받기를 누르고, 받은 파일을 누릅니다.</li><li>‘출처를 알 수 없는 앱’ 안내가 나오면 설정에서 허용하고 돌아와 설치합니다.</li></ol></details>
+  </section>
+  <section id="ios">
+    <h2>아이폰, 아이패드</h2>
+    <a class="btn go" href="../">설치 없이 바로 쓰기</a>
+    <p class="small">사파리에서 연 뒤 공유 단추를 누르고 ‘홈 화면에 추가’를 고르면 앱처럼 쓸 수 있습니다.</p>
+  </section>
+  <section>
+    <h2>이번 버전에서 바뀐 점</h2>
+    <ul id="notes"><li>PC: 문제없이 다 풀리면 맑은집 창이 저절로 닫힙니다(끌 수 있습니다).</li><li>PC: 더보기 메뉴에 &#x27;업데이트 확인&#x27;이 생겼습니다.</li><li>휴대폰: 맑은집 주소 하나에서 PC용과 안드로이드용을 받을 수 있습니다.</li><li>휴대폰: 안드로이드 앱에 &#x27;새 버전 확인&#x27;이 생겼습니다.</li></ul>
+    <details><summary>받은 파일이 맞는지 확인하기 (SHA-256)</summary><p>윈도우용<br><code>ecd895189005d00c67e11ed0df104c75e72be1b4648eee7f215bd26c2b1ee2c1</code></p><p>안드로이드용<br><code>90fbdd2dde14d1d8bfb2f2454f303db5892f6411e9e8a8cb9caf597ae8198521</code></p></details>
+    <p class="small"><a href="../licenses.txt">오픈소스 사용 조건</a></p>
+  </section>
+</main>
+<script>
+"use strict";
+{
+  const ua = navigator.userAgent, mine = /Windows/.test(ua) ? "win" : /Android/.test(ua) ? "and" : /iPhone|iPad/.test(ua) || /Mac/.test(ua) && navigator.maxTouchPoints > 1 ? "ios" : "";
+  if (mine) document.getElementById(mine).classList.add("mine");
+  const have = (new URLSearchParams(location.search).get("have") || "").match(/^\d+\.\d+\.\d+$/)?.[0];
+  if (have) {
+    const a = have.split(".").map(Number), b = "0.4.0".split(".").map(Number), k = [0, 1, 2].find(i => a[i] !== b[i]), box = document.getElementById("have");
+    box.textContent = k === undefined || a[k] > b[k] ? `쓰고 계신 ${have} 버전이 최신입니다. 새로 받지 않아도 됩니다.` : `새 버전 0.4.0이 있습니다. 지금은 ${have}을 쓰고 계십니다. 아래에서 받아 그대로 덮어 설치하세요.`;
+    box.hidden = false;
+  }
+}
+</script>
+</body>
+</html>

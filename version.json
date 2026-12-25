@@ -1,0 +1,25 @@
+{
+ "version": "0.4.0",
+ "date": "2026-12-25",
+ "page": "https://malgeunzip.github.io/download/",
+ "windows": {
+  "version": "0.4.0",
+  "url": "https://malgeunzip.github.io/files/malgeunzip-setup-0.4.0.exe",
+  "size": 24556831,
+  "sha256": "ecd895189005d00c67e11ed0df104c75e72be1b4648eee7f215bd26c2b1ee2c1",
+  "notes": [
+   "문제없이 다 풀리면 맑은집 창이 저절로 닫힙니다(끌 수 있습니다).",
+   "더보기 메뉴에 '업데이트 확인'이 생겼습니다."
+  ]
+ },
+ "android": {
+  "version": "0.4.0",
+  "url": "https://malgeunzip.github.io/files/malgeunzip-setup-0.4.0.apk",
+  "size": 779628,
+  "sha256": "90fbdd2dde14d1d8bfb2f2454f303db5892f6411e9e8a8cb9caf597ae8198521",
+  "notes": [
+   "맑은집 주소 하나에서 PC용과 안드로이드용을 받을 수 있습니다.",
+   "안드로이드 앱에 '새 버전 확인'이 생겼습니다."
+  ]
+ }
+}
